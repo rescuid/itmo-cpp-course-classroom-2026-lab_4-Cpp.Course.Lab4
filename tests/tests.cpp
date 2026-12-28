@@ -6,24 +6,27 @@
 #include <string>
 #include <utility>
 
-#include "resource_error.hpp"
 #include "file_handle.hpp"
+#include "resource_error.hpp"
 #include "resource_manager.hpp"
 
 using namespace lab4::resource;
 
 static const std::string TEST_FILE = "test_resource.txt";
 
-void create_test_file(const std::string& content = "Hello, RAII!") {
+void create_test_file(const std::string& content = "Hello, RAII!")
+{
     std::ofstream file(TEST_FILE);
     file << content;
 }
 
-void remove_test_file() {
+void remove_test_file()
+{
     std::remove(TEST_FILE.c_str());
 }
 
-TEST_CASE("FileHandle opens file", "[file_handle]") {
+TEST_CASE("FileHandle opens file", "[file_handle]")
+{
     create_test_file();
 
     {
@@ -36,7 +39,8 @@ TEST_CASE("FileHandle opens file", "[file_handle]") {
     remove_test_file();
 }
 
-TEST_CASE("FileHandle reads file", "[file_handle]") {
+TEST_CASE("FileHandle reads file", "[file_handle]")
+{
     create_test_file("Test content");
 
     {
@@ -48,7 +52,8 @@ TEST_CASE("FileHandle reads file", "[file_handle]") {
     remove_test_file();
 }
 
-TEST_CASE("FileHandle closes file", "[file_handle]") {
+TEST_CASE("FileHandle closes file", "[file_handle]")
+{
     create_test_file();
 
     {
@@ -64,14 +69,13 @@ TEST_CASE("FileHandle closes file", "[file_handle]") {
     remove_test_file();
 }
 
-TEST_CASE("FileHandle throws error when opening nonexistent file", "[file_handle]") {
-    REQUIRE_THROWS_AS(
-        FileHandle("nonexistent_file.txt", "r"),
-        ResourceError
-    );
+TEST_CASE("FileHandle throws error when opening nonexistent file", "[file_handle]")
+{
+    REQUIRE_THROWS_AS(FileHandle("nonexistent_file.txt", "r"), ResourceError);
 }
 
-TEST_CASE("FileHandle throws error when reading closed file", "[file_handle]") {
+TEST_CASE("FileHandle throws error when reading closed file", "[file_handle]")
+{
     create_test_file();
 
     {
@@ -85,7 +89,8 @@ TEST_CASE("FileHandle throws error when reading closed file", "[file_handle]") {
     remove_test_file();
 }
 
-TEST_CASE("FileHandle supports move constructor", "[file_handle]") {
+TEST_CASE("FileHandle supports move constructor", "[file_handle]")
+{
     create_test_file();
 
     {
@@ -99,7 +104,8 @@ TEST_CASE("FileHandle supports move constructor", "[file_handle]") {
     remove_test_file();
 }
 
-TEST_CASE("FileHandle supports move assignment", "[file_handle]") {
+TEST_CASE("FileHandle supports move assignment", "[file_handle]")
+{
     create_test_file();
 
     {
@@ -115,7 +121,8 @@ TEST_CASE("FileHandle supports move assignment", "[file_handle]") {
     remove_test_file();
 }
 
-TEST_CASE("ResourceManager supports shared ownership", "[resource_manager]") {
+TEST_CASE("ResourceManager supports shared ownership", "[resource_manager]")
+{
     create_test_file();
 
     {
@@ -138,7 +145,8 @@ TEST_CASE("ResourceManager supports shared ownership", "[resource_manager]") {
     remove_test_file();
 }
 
-TEST_CASE("ResourceManager returns cached resource", "[resource_manager]") {
+TEST_CASE("ResourceManager returns cached resource", "[resource_manager]")
+{
     create_test_file();
 
     {
@@ -153,7 +161,8 @@ TEST_CASE("ResourceManager returns cached resource", "[resource_manager]") {
     remove_test_file();
 }
 
-TEST_CASE("ResourceManager counts open resources", "[resource_manager]") {
+TEST_CASE("ResourceManager counts open resources", "[resource_manager]")
+{
     create_test_file();
 
     {
@@ -173,7 +182,8 @@ TEST_CASE("ResourceManager counts open resources", "[resource_manager]") {
     remove_test_file();
 }
 
-TEST_CASE("ResourceManager reopens expired resource", "[resource_manager]") {
+TEST_CASE("ResourceManager reopens expired resource", "[resource_manager]")
+{
     create_test_file();
 
     {
@@ -193,11 +203,9 @@ TEST_CASE("ResourceManager reopens expired resource", "[resource_manager]") {
     remove_test_file();
 }
 
-TEST_CASE("ResourceManager throws error when opening nonexistent file", "[resource_manager]") {
+TEST_CASE("ResourceManager throws error when opening nonexistent file", "[resource_manager]")
+{
     ResourceManager manager;
 
-    REQUIRE_THROWS_AS(
-        manager.get("nonexistent_file.txt"),
-        ResourceError
-    );
+    REQUIRE_THROWS_AS(manager.get("nonexistent_file.txt"), ResourceError);
 }
